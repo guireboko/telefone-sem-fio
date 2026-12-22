@@ -1,0 +1,62 @@
+{
+  "name": "telefone-sem-fio",
+  "version": "0.1.0",
+  "description": "Outdated-translation notices for Starlight docs: tell readers when a translated page is older than its source",
+  "keywords": [
+    "starlight",
+    "starlight-plugin",
+    "astro",
+    "withastro",
+    "i18n",
+    "translation",
+    "localization",
+    "docs"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/guireboko/telefone-sem-fio.git"
+  },
+  "homepage": "https://github.com/guireboko/telefone-sem-fio#readme",
+  "bugs": "https://github.com/guireboko/telefone-sem-fio/issues",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./middleware": "./dist/middleware.js",
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "telefone-sem-fio": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "build": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && vitest run",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "yaml": "^2.9.1"
+  },
+  "peerDependencies": {
+    "@astrojs/starlight": ">=0.43.0",
+    "astro": ">=7.2.10"
+  },
+  "devDependencies": {
+    "@astrojs/starlight": "^0.43.4",
+    "@types/node": "^22.0.0",
+    "astro": "^7.5.3",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
