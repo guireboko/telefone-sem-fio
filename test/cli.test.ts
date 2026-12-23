@@ -55,6 +55,9 @@ test.each([
 	[['--locales', 'pt-br', '--threshold', ''], 'thresholdDays'],
 	[['--locales', 'pt-br', '--content-dir', 'nope'], 'content directory'],
 	[['--locales', 'pt-br', '--ignore', '/(/'], 'regular expression'],
+	[['--locales', 'pt-br', '--ignore', ''], '--ignore'],
+	[['--locales', 'ptbr'], 'Nothing to compare'],
+	[['--locales', 'pt-br', '--default-locale', 'en'], 'Nothing to compare'],
 	[['--unknown'], 'Unknown option'],
 ])('%j is an error with exit code 2', (args, message) => {
 	const { status, stdout, stderr } = cli(...args);

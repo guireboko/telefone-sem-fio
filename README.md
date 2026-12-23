@@ -137,7 +137,11 @@ pt-br/guides/install.mdx
 | `--exit-zero` | Exit with 0 even if there are stale pages |
 
 It exits with `0` if no page is stale, `1` if at least one is, and `2` if the check could not run, for
-example in a shallow clone. The command doesn't read `astro.config.mjs`, so repeat your options there.
+example in a shallow clone or when no translated page has a source. The command doesn't read
+`astro.config.mjs`, so repeat your options there.
+
+Git Bash on Windows turns `/regex/` into a file path before the command sees it. Run
+`export MSYS_NO_PATHCONV=1` first, or use another shell.
 
 The same check is available in code as `import { analyze } from 'telefone-sem-fio'`.
 

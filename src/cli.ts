@@ -22,10 +22,12 @@ Options
 Exit codes
   0  no stale pages
   1  at least one stale page
-  2  the check could not run (wrong usage, no git history, shallow clone)
+  2  the check could not run (wrong usage, no pages to compare, no git history, shallow clone)
 `;
 
 function parsePattern(pattern: string): string | RegExp {
+	// Every message contains the empty text, so an unset variable in CI would skip all commits.
+	if (pattern === '') throw new Error('--ignore needs a text or a /regex/.');
 	const regex = /^\/(.+)\/([a-z]*)$/s.exec(pattern);
 	return regex ? new RegExp(regex[1]!, regex[2]) : pattern;
 }
@@ -93,6 +95,12 @@ async function main(): Promise<number> {
 		}
 	}
 	for (const warning of report.warnings) console.error(`warning: ${warning}`);
+	if (!report.pages.some((page) => page.source !== null)) {
+		throw new Error(
+			`Nothing to compare: no page of ${locales.join(', ')} has a source page in "${values['default-locale']}". ` +
+				'Check --locales, --default-locale and --content-dir.'
+		);
+	}
 	console.log(values.json ? JSON.stringify(report, null, 2) : format(report));
 	return report.pages.some((page) => page.status === 'stale') && !values['exit-zero'] ? 1 : 0;
 }
