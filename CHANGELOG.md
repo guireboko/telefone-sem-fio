@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- The command fails when it compares nothing, for example with a mistyped locale. It reported "0 stale pages".
+
 ## 0.1.0
 
 First version.

@@ -25,7 +25,7 @@ Requires Starlight 0.43 or later, Astro 7.2.10 or later, and a git repository wi
 Not on npm yet. Install the packaged release from GitHub:
 
 ```sh
-npm install https://github.com/guireboko/telefone-sem-fio/releases/download/v0.1.0/telefone-sem-fio-0.1.0.tgz
+npm install https://github.com/guireboko/telefone-sem-fio/releases/download/v0.1.1/telefone-sem-fio-0.1.1.tgz
 ```
 
 ```js

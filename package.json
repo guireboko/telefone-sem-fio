@@ -1,6 +1,6 @@
 {
   "name": "telefone-sem-fio",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Outdated-translation notices for Starlight docs: tell readers when a translated page is older than its source",
   "keywords": [
     "starlight",
